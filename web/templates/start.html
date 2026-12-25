@@ -1,0 +1,6 @@
+{{define "page"}}{{template "apptop" .}}{{with .Problem}}<div class="flash bad" role="alert">{{.}}</div>{{end}}<form method="post" action="/app/contests" class="form wide">
+<label>Name of the contest<input name="title" value="{{.Rec.title}}" maxlength="120" required></label>
+<label>The task<textarea name="task" rows="3" maxlength="8000" required placeholder="Turn a customer's mail into one line for the mechanic.">{{.Rec.task}}</textarea><small>Judges read this, and a model that judges or proposes prompts gets it too. It is not sent when a candidate answers.</small></label>
+<label>What a good answer has<textarea name="good" rows="4" maxlength="8000">{{.Rec.good}}</textarea></label>
+{{if .Guides}}<label>Or take it from a judging guide<select name="guide"><option value="">Choose if the field above is empty</option>{{range .Guides}}<option value="{{.id}}">{{.title}}</option>{{end}}</select></label>{{end}}
+{{template "deciding" .}}{{template "pace" .Rec}}<p class="note">Task, judges and rules can be changed until the first round is drawn.</p><button class="btn">Create contest</button></form>{{template "append" .}}{{end}}
